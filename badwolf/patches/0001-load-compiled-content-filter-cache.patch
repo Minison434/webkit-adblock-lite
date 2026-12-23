@@ -1,0 +1,46 @@
+badwolf: load the compiled content filter instead of recompiling on every start
+
+On every start badwolf compiles content-filters.json with
+webkit_user_content_filter_store_save_from_file(). On a slow device with a
+large list this takes tens of seconds. With this patch, if the compiled file
+filters/ContentRuleList-a in the cache directory is not older than the JSON
+file, it is loaded directly; otherwise it is compiled as before.
+
+Limits:
+- the file name "ContentRuleList-a" is an internal detail of WebKit;
+- only modification times are compared;
+- if loading the cached file fails, the browser runs without the filter and
+  does not recompile. Delete the cached file to recover.
+
+Base: badwolf 1.4.0 release tarball,
+https://hacktivis.me/releases/badwolf/badwolf-1.4.0.tar.gz
+sha256 9542978a77fef179e386d803cc3dad340202c354c09201d4200c93b0c95b59d3
+
+SPDX-FileCopyrightText: 2026 Minison434
+SPDX-License-Identifier: BSD-3-Clause
+
+--- a/badwolf.c
++++ b/badwolf.c
+@@ -2,6 +2,7 @@
+ // SPDX-FileCopyrightText: 2019-2024 Badwolf Authors <https://hacktivis.me/projects/badwolf>
+ // SPDX-License-Identifier: BSD-3-Clause
+ 
++#include <sys/stat.h>
+ #include "badwolf.h"
+ 
+ #include "bookmarks.h"
+@@ -1150,6 +1151,14 @@
+ 	GFile *contentFilterFile = g_file_new_for_path(contentFilterPath);
+ 	fprintf(stderr, _("content-filters file set to: %s\n"), contentFilterPath);
+ 
++	/* Use the compiled cache if it is newer than the JSON: avoids recompiling on every start */
++	gchar *cachePath = g_build_filename(filtersPath, "ContentRuleList-a", NULL);
++	struct stat st_json, st_cache;
++	if(stat(contentFilterPath, &st_json) == 0 && stat(cachePath, &st_cache) == 0 &&
++	   st_cache.st_mtime >= st_json.st_mtime)
++		webkit_user_content_filter_store_load(
++		    window->content_store, "a", NULL, content_managerCb_ready, window);
++	else
+ 	webkit_user_content_filter_store_save_from_file(window->content_store,
+ 	                                                "a",
+ 	                                                contentFilterFile,

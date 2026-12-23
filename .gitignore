@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Minison434
+__pycache__/
+*.pyc
+# downloaded filter lists and generated rules are third-party data
+*.txt
+!LICENSES/*.txt
+*.json
+!tests/*.txt

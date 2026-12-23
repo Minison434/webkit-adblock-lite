@@ -1,0 +1,16 @@
+This repository contains parts under different licenses.
+
+Path                                   License        Full text
+-------------------------------------  -------------  --------------------------
+adblock2webkit.py, validate.py         Apache-2.0     LICENSES/Apache-2.0.txt
+tests/                                 Apache-2.0     LICENSES/Apache-2.0.txt
+README*, NOTICE, THIRD-PARTY.md        Apache-2.0     LICENSES/Apache-2.0.txt
+docs/                                  Apache-2.0     LICENSES/Apache-2.0.txt
+badwolf/patches/                       BSD-3-Clause   LICENSES/BSD-3-Clause.txt
+
+Where a file has its own SPDX tag, the tag wins.
+
+No filter list and no rules generated from a filter list are part of this
+repository. They have their own licenses, see THIRD-PARTY.md.
+
+See NOTICE and THIRD-PARTY.md.

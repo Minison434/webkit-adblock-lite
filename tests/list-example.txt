@@ -1,0 +1,38 @@
+! SPDX-License-Identifier: Apache-2.0
+! Copyright 2026 Minison434
+! Made-up rules for the tests. Only reserved example domains.
+[Adblock Plus 2.0]
+! network rules
+||ads.example.com^
+||tracker.example.net^$third-party
+||own.example.net^$~third-party
+||js.example.org^$script,domain=example.com|~shop.example.com
+/banner-example/*$image
+|https://start.example.org/ad
+.gif-example|
+@@||ads.example.com/allowed.js$script
+@@/banner-example/logo.png
+||xhr.example.com^$xmlhttprequest
+||style.example.com^$stylesheet,font,media
+||frame.example.com^$subdocument
+||case.example.com/AdX$match-case
+||ads.example.com^
+! unsupported, must be dropped
+||csp.example.com^$csp=script-src
+||redirect.example.com^$redirect=noop.js
+||allow.example.com^$document
+||unknown.example.com^$somethingnew
+||ws.example.com^$websocket
+||notimg.example.com^$~image
+||notxhr.example.com^$~xhr
+/ad[0-9]+\.example/
+||wild.example.com^$domain=example.*
+! element hiding
+##.example-ad
+##div[data-example="ad"]
+example.com,example.org##.example-sidebar
+~example.net##.negated-only
+example.com#@#.example-ad
+example.com##.example:has(a)
+example.com#?#div:-abp-has(.x)
+example.com##+js(nothing)
