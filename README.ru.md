@@ -42,7 +42,7 @@
 
 Правило отбрасывается целиком:
 
-- любая опция, которой нет в таблице выше, например `csp`, `redirect`, `removeparam`, `badfilter`, `document`, `elemhide`, `generichide`, `denyallow`. В скрипте есть список `BAD_OPTS`, но код его не читает: правило отбрасывает любая незнакомая опция;
+- любая опция, которой нет в таблице выше, например `csp`, `redirect`, `removeparam`, `badfilter`, `document`, `elemhide`, `generichide`, `denyallow`. Правило отбрасывает любая незнакомая опция;
 - `websocket`, `ping`, `other`, `object`, `object-subrequest`, в том числе с `~`;
 - отрицания типов ресурсов, например `~image` или `~xhr`;
 - правила на регулярных выражениях (`/.../`), правила с не-ASCII символами, правила с `|` в середине;

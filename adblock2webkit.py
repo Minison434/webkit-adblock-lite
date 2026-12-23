@@ -15,11 +15,6 @@ TYPES = {
     'media': 'media', 'xmlhttprequest': 'raw', 'subdocument': 'document', 'popup': 'popup',
 }
 IGNORE_OPTS = {'important', 'ping', 'other', 'object', 'object-subrequest', 'websocket', 'xhr'}
-BAD_OPTS = ('csp', 'redirect', 'rewrite', 'removeparam', 'queryprune', 'badfilter', 'replace',
-            'generichide', 'elemhide', 'specifichide', 'genericblock', 'urlblock', 'jsinject',
-            'content', 'document', 'all', 'cname', 'denyallow', 'header', 'permissions',
-            'to', 'from', 'method', 'ctag', 'popunder', 'empty', 'mp4', 'inline-script',
-            'inline-font', 'webrtc', 'domain-case', 'app', 'network')
 
 ascii_re = re.compile(r'^[\x21-\x7e]+$')
 STAR_PREFIX = '^https?://([^/]*\\.)?'

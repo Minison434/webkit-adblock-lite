@@ -42,7 +42,7 @@ Converted:
 
 The whole rule is dropped:
 
-- any option not in the table above, for example `csp`, `redirect`, `removeparam`, `badfilter`, `document`, `elemhide`, `generichide`, `denyallow`. The script has a list named `BAD_OPTS`, but the code does not read it: every unknown option drops the rule;
+- any option not in the table above, for example `csp`, `redirect`, `removeparam`, `badfilter`, `document`, `elemhide`, `generichide`, `denyallow`. Every unknown option drops the rule;
 - `websocket`, `ping`, `other`, `object`, `object-subrequest`, also with `~`;
 - negated resource types such as `~image` or `~xhr`;
 - regular expression rules (`/.../`), rules with non-ASCII characters, rules with `|` in the middle;
